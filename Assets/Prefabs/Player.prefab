@@ -258,7 +258,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerArmController
   Animator: {fileID: 8746669712139841738}
-  rotationPivot: {x: 0, y: 0, z: 0}
 --- !u!1 &5412108964904665737
 GameObject:
   m_ObjectHideFlags: 0
@@ -273,6 +272,7 @@ GameObject:
   - component: {fileID: 1234426602920634431}
   - component: {fileID: 1727324071159020740}
   - component: {fileID: 6076947635153341576}
+  - component: {fileID: 7790455621531797238}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -392,6 +392,7 @@ MonoBehaviour:
     Cooldown: 0.5
     DamageFalloffRanges: []
     Range: 10
+    PierceThroughEnemies: 0
   _cleanAttack:
     DamageLayers:
       serializedVersion: 2
@@ -409,7 +410,7 @@ MonoBehaviour:
     Hitbox: {x: 1, y: 3}
     OffsetDistance: 1.5
     _cleanAreaMaskPrefab: {fileID: 4691963365561415729, guid: df6aa7d4880d63943829035fed910e1b, type: 3}
-  _raiseWeaponDelay: 3
+  _aimWeaponTime: 3
 --- !u!114 &1727324071159020740
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -487,6 +488,24 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &7790455621531797238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5412108964904665737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cbf7a7ef2de7b44cbdaafb3083a952a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationManager
+  _character: {fileID: 1292779261913936494}
+  _baseController: {fileID: 6559321804809942187}
+  _player: {fileID: 1234426602920634431}
+  _torsoController: {fileID: 568221515581899089}
+  _leftArmController: {fileID: 6496277910581508406}
+  _rightArmController: {fileID: 6074883779812222349}
 --- !u!1 &8427994106412398929
 GameObject:
   m_ObjectHideFlags: 0
@@ -616,7 +635,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerArmController
   Animator: {fileID: 8753802710978880643}
-  rotationPivot: {x: 0, y: 0, z: 0}
 --- !u!1 &8735139912254814580
 GameObject:
   m_ObjectHideFlags: 0
