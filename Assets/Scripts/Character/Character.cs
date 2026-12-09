@@ -12,8 +12,6 @@ public class Character : Damageable
     private float _ammoReserve = 100;
     [SerializeField]
     private float _ammoReserveMax = 100;
-    [SerializeField]
-    private AnimationController _baseAnimation;
 
     private Vector2 _inputMoveDirection = Vector2.zero;
     private Vector2 _inputAimDirection = Vector2.zero;
@@ -28,6 +26,7 @@ public class Character : Damageable
 
     public float MaxAmmo => _ammoReserveMax;
     public float CurrentAmmo => _ammoReserve;
+    public Vector2 MoveDirection => _inputMoveDirection;
     public Vector2 AimDirection => _inputAimDirection;
 
     public List<Interactable> NearbyInteractables { get; private set; } = new List<Interactable>();
@@ -47,8 +46,6 @@ public class Character : Damageable
     private void FixedUpdate()
     {
         _rigidbody.linearVelocity = _inputMoveDirection * _speed * MoveSpeedMultiplier;
-        _baseAnimation?.SetDirection(_inputMoveDirection.x);
-        _baseAnimation?.SetRunning(_rigidbody.linearVelocity.magnitude > 0);
 
         if (_inputAttack != null)
         {

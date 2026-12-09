@@ -7,13 +7,6 @@ public class Player : MonoBehaviour
     private Character _character;
 
     [SerializeField]
-    private PlayerTorsoController _torsoController;
-    [SerializeField]
-    private PlayerArmController _leftArmController;
-    [SerializeField]
-    private PlayerArmController _rightArmController;
-
-    [SerializeField]
     private PlayerInput _playerInput;
 
     [SerializeField]
@@ -23,7 +16,7 @@ public class Player : MonoBehaviour
     private MeleeAttack _cleanAttack;
 
     [SerializeField]
-    private float _raiseWeaponDelay = 3;
+    private float _aimWeaponTime = 3;
 
     private InputAction _aimAction;
     private InputAction _moveAction;
@@ -32,6 +25,8 @@ public class Player : MonoBehaviour
     private InputAction _interactAction;
 
     private float _timeSinceLastAttack = 0;
+
+    public CharacterDirection AimingArm { get; private set; }
 
     private static Player _instance;
     public static Player Instance
@@ -80,8 +75,7 @@ public class Player : MonoBehaviour
     {
         if (_timeSinceLastAttack <= 0)
         {
-            _leftArmController.Aiming = false;
-            _rightArmController.Aiming = false;
+            AimingArm = CharacterDirection.None;
         }
         else
         {
@@ -113,18 +107,6 @@ public class Player : MonoBehaviour
         {
             _character.QueueAim(nextAimDirection.normalized);
         }
-
-        _torsoController.SetDirection(nextAimDirection.x);
-
-        var invertedAim = _torsoController.Direction == CharacterDirection.Left;
-        if (_leftArmController.Aiming)
-        {
-            _leftArmController.SetAimDirection(nextAimDirection, invertedAim);
-        }
-        if (_rightArmController.Aiming)
-        {
-            _rightArmController.SetAimDirection(nextAimDirection, invertedAim);
-        }
     }
 
     private void Move(Vector2 moveVector)
@@ -138,17 +120,17 @@ public class Player : MonoBehaviour
         {
             _character.QueueAttack(_gunAttack);
 
-            _timeSinceLastAttack = _raiseWeaponDelay;
-            _leftArmController.Aiming = true;
-            _rightArmController.Aiming = false;
+            _timeSinceLastAttack = _aimWeaponTime;
+
+            AimingArm = CharacterDirection.Left;
         }
         else if (_cleanAction.IsPressed())
         {
             _character.QueueAttack(_cleanAttack);
 
-            _timeSinceLastAttack = _raiseWeaponDelay;
-            _leftArmController.Aiming = false;
-            _rightArmController.Aiming = true;
+            _timeSinceLastAttack = _aimWeaponTime;
+
+            AimingArm = CharacterDirection.Right;
         }
     }
 

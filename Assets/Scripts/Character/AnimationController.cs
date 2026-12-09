@@ -5,6 +5,20 @@ public class AnimationController : MonoBehaviour
     [SerializeField]
     protected Animator Animator;
 
+    private bool _running;
+    public bool Running
+    {
+        get
+        {
+            return _running;
+        }
+        set
+        {
+            _running = value;
+            Animator.SetBool("Running", _running);
+        }
+    }
+
     public CharacterDirection Direction { get; private set; }
 
     public void SetDirection(float xDirection)
@@ -35,14 +49,8 @@ public class AnimationController : MonoBehaviour
         }
     }
 
-    public void SetRunning(bool running)
+    public void SetBool(string name, bool value)
     {
-        Animator.SetBool("Running", running);
+        Animator.SetBool(name, value);
     }
-}
-
-public enum CharacterDirection
-{
-    Left,
-    Right
 }
