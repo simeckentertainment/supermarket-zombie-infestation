@@ -90,23 +90,23 @@ public class Player : MonoBehaviour
 
     private void Aim(Vector2 aimVector)
     {
-        Vector2 nextAimDirection;
+        var nextAimDirection = Vector2.zero;
 
         if (_playerInput.currentControlScheme == "Keyboard")
         {
             var screenPosition = aimVector;
             var worldPosition = Camera.main.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y, -Camera.main.transform.position.z));
 
-            nextAimDirection = worldPosition - transform.position;
-            _character.QueueFacing(nextAimDirection);
+            var facingDirection = worldPosition - transform.position;
+            _character.QueueFacing(facingDirection);
 
             if (AimingArm == CharacterDirection.Left)
             {
-                nextAimDirection -= nextAimDirection.x >= 0 ? _gunAttack.OriginOffset : _gunAttack.NegativeOriginOffset; /*_gunAttack.GetAttackOrigin(transform.position, aimVector);*/
+                nextAimDirection = (Vector2)worldPosition - _gunAttack.GetAttackOrigin(transform.position, facingDirection);
             }
             else if (AimingArm == CharacterDirection.Right)
             {
-                nextAimDirection -= nextAimDirection.x >= 0 ? _cleanAttack.OriginOffset : _cleanAttack.NegativeOriginOffset;/*_cleanAttack.GetAttackOrigin(transform.position, aimVector);*/
+                nextAimDirection = (Vector2)worldPosition - _cleanAttack.GetAttackOrigin(transform.position, facingDirection);
             }
         }
         else
