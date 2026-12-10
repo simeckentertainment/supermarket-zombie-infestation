@@ -84,6 +84,7 @@ public class Enemy : MonoBehaviour
             _character.MoveSpeedMultiplier = _idleSpeedMultiplier;
             _character.QueueMove(_idleTargetDirection);
             _character.QueueAim(_idleTargetDirection);
+            _character.QueueFacing(_idleTargetDirection);
         }
     }
 }

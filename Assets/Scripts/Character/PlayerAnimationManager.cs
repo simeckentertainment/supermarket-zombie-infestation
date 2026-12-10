@@ -17,7 +17,7 @@ public class PlayerAnimationManager : AnimationManager
         base.LateUpdate();
 
         _torsoController.Running = _baseController.Running;
-        _torsoController.SetDirection(_character.AimDirection.x);
+        _torsoController.SetDirection(_character.FacingDirection.x);
 
         var invertedAim = _torsoController.Direction == CharacterDirection.Left;
         if (_player.AimingArm == CharacterDirection.Left)

@@ -96,11 +96,23 @@ public class Player : MonoBehaviour
         {
             var screenPosition = aimVector;
             var worldPosition = Camera.main.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y, -Camera.main.transform.position.z));
+
             nextAimDirection = worldPosition - transform.position;
+            _character.QueueFacing(nextAimDirection);
+
+            if (AimingArm == CharacterDirection.Left)
+            {
+                nextAimDirection -= nextAimDirection.x >= 0 ? _gunAttack.OriginOffset : _gunAttack.NegativeOriginOffset; /*_gunAttack.GetAttackOrigin(transform.position, aimVector);*/
+            }
+            else if (AimingArm == CharacterDirection.Right)
+            {
+                nextAimDirection -= nextAimDirection.x >= 0 ? _cleanAttack.OriginOffset : _cleanAttack.NegativeOriginOffset;/*_cleanAttack.GetAttackOrigin(transform.position, aimVector);*/
+            }
         }
         else
         {
             nextAimDirection = aimVector;
+            _character.QueueFacing(nextAimDirection);
         }
 
         if (nextAimDirection != Vector2.zero)
