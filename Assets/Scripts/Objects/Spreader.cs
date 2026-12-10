@@ -19,7 +19,7 @@ public class Spreader : Damageable
         if (_timeRemaining <= 0)
         {
             // direction only matters if we decide to add an offset
-            _dirtyAreasAttack.DoAttack(transform.position, Vector2.up);
+            _dirtyAreasAttack.DoAttack(transform.position, Vector2.up, Vector2.up);
 
             _timeRemaining = Random.Range(_attackIntervalRange.x, _attackIntervalRange.y);
         }

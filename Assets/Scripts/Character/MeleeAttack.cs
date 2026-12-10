@@ -11,9 +11,9 @@ public class MeleeAttack : Attack
 
     public float Range => OffsetDistance + (Hitbox.y / 2);
 
-    public override void DoAttack(Vector2 attackerPosition, Vector2 aimDirection)
+    public override void DoAttack(Vector2 attackerPosition, Vector2 aimDirection, Vector2 facingDirection)
     {
-        var originPosition = GetAttackOrigin(attackerPosition, aimDirection);
+        var originPosition = GetAttackOrigin(attackerPosition, facingDirection);
         var origin = originPosition + (aimDirection * OffsetDistance);
         var angle = Vector2.SignedAngle(Vector2.up, aimDirection);
 
@@ -26,7 +26,7 @@ public class MeleeAttack : Attack
             if (hit.TryGetComponent<Damageable>(out var damageable) &&
                 PhysicsUtility.HasLineOfSight(originPosition, hit.transform.position, BlockingLayers))
             {
-                DealDamage(damageable, originPosition);
+                DealDamage(damageable, origin);
             }
         }
     }

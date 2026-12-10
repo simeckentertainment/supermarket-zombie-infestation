@@ -124,7 +124,7 @@ public class Character : Damageable
         {
             if (_ammoReserve >= _inputAttack.AmmoPerShot)
             {
-                _inputAttack.DoAttack(transform.position, _inputAimDirection);
+                _inputAttack.DoAttack(transform.position, _inputAimDirection, _inputFacingDirection);
                 ReduceAmmo(_inputAttack.AmmoPerShot);
             }
             else

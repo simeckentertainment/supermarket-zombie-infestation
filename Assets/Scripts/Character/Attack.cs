@@ -20,11 +20,11 @@ public abstract class Attack
     public Vector2 OriginOffset => new Vector2(OriginOffsetX, OriginOffsetY);
     public Vector2 NegativeOriginOffset => new Vector2(-OriginOffsetX, OriginOffsetY);
 
-    public abstract void DoAttack(Vector2 attackerPosition, Vector2 aimDirection);
+    public abstract void DoAttack(Vector2 attackerPosition, Vector2 aimDirection, Vector2 facingDirection);
 
-    public Vector2 GetAttackOrigin(Vector2 attackerPosition, Vector2 aimDirection)
+    public Vector2 GetAttackOrigin(Vector2 attackerPosition, Vector2 facingDirection)
     {
-        var xOffset = aimDirection.x >= 0 ? OriginOffsetX : -OriginOffsetX;
+        var xOffset = facingDirection.x >= 0 ? OriginOffsetX : -OriginOffsetX;
         return attackerPosition + new Vector2(xOffset, OriginOffsetY);
     }
 

@@ -385,7 +385,7 @@ MonoBehaviour:
     Damage: 1
     AmmoPerShot: 3
     Delay: 0
-    OffsetDistance: 0
+    OffsetDistance: 0.5
     OriginOffsetX: 0.175
     OriginOffsetY: 0.175
     Cooldown: 0.5
@@ -402,9 +402,9 @@ MonoBehaviour:
     Damage: 0.1
     AmmoPerShot: 0.25
     Delay: 0
-    OffsetDistance: 1.5
-    OriginOffsetX: 0
-    OriginOffsetY: 0
+    OffsetDistance: 2
+    OriginOffsetX: -0.21
+    OriginOffsetY: 0.175
     Cooldown: 0.1
     DamageFalloffRanges:
     - Range: 2
