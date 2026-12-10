@@ -15,6 +15,7 @@ public class Character : Damageable
 
     private Vector2 _inputMoveDirection = Vector2.zero;
     private Vector2 _inputAimDirection = Vector2.zero;
+    private Vector2 _inputFacingDirection = Vector2.zero;
     private Attack _inputAttack;
 
     private float _attackDelayTime;
@@ -27,6 +28,7 @@ public class Character : Damageable
     public float MaxAmmo => _ammoReserveMax;
     public float CurrentAmmo => _ammoReserve;
     public Vector2 MoveDirection => _inputMoveDirection;
+    public Vector2 FacingDirection => _inputFacingDirection;
     public Vector2 AimDirection => _inputAimDirection;
 
     public List<Interactable> NearbyInteractables { get; private set; } = new List<Interactable>();
@@ -62,6 +64,11 @@ public class Character : Damageable
     public void QueueAim(Vector2 direction)
     {
         _inputAimDirection = direction;
+    }
+
+    public void QueueFacing(Vector2 direction)
+    {
+        _inputFacingDirection = direction;
     }
 
     public void QueueMove(Vector2 direction)
@@ -117,7 +124,7 @@ public class Character : Damageable
         {
             if (_ammoReserve >= _inputAttack.AmmoPerShot)
             {
-                _inputAttack.DoAttack(transform.position, _inputAimDirection);
+                _inputAttack.DoAttack(transform.position, _inputAimDirection, _inputFacingDirection);
                 ReduceAmmo(_inputAttack.AmmoPerShot);
             }
             else

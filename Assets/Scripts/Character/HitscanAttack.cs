@@ -8,12 +8,14 @@ public class HitscanAttack : Attack
     public float Range = 10;
     public int PierceThroughEnemies = 0;
 
-    public override void DoAttack(Vector2 attackerPosition, Vector2 aimDirection)
+    public override void DoAttack(Vector2 attackerPosition, Vector2 aimDirection, Vector2 facingDirection)
     {
-        Debug.DrawRay(attackerPosition, aimDirection * Range, Color.red, 0.1f);
+        var originPosition = GetAttackOrigin(attackerPosition, facingDirection);
+        var origin = originPosition + (aimDirection * OffsetDistance);
+        Debug.DrawRay(origin, aimDirection * Range, Color.red, 0.1f);
 
         // don't block BlockingLayers here in case the target is encased in a blocking object. Check LOS later.
-        var raycastHits = Physics2D.RaycastAll(attackerPosition, aimDirection, Range, DamageLayers);
+        var raycastHits = Physics2D.RaycastAll(origin, aimDirection, Range, DamageLayers);
 
         var orderedHits = raycastHits.OrderBy(x => x.distance).ToList();
 
@@ -21,9 +23,9 @@ public class HitscanAttack : Attack
         {
             if (orderedHits[i].collider != null && 
                 orderedHits[i].collider.TryGetComponent<Damageable>(out var damageable) &&
-                PhysicsUtility.HasLineOfSight(attackerPosition, orderedHits[i].transform.position, BlockingLayers))
+                PhysicsUtility.HasLineOfSight(originPosition, orderedHits[i].transform.position, BlockingLayers))
             {
-                DealDamage(damageable, attackerPosition);
+                DealDamage(damageable, origin);
             }
         }
     }

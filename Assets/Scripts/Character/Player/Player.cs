@@ -90,17 +90,29 @@ public class Player : MonoBehaviour
 
     private void Aim(Vector2 aimVector)
     {
-        Vector2 nextAimDirection;
+        var nextAimDirection = Vector2.zero;
 
         if (_playerInput.currentControlScheme == "Keyboard")
         {
             var screenPosition = aimVector;
             var worldPosition = Camera.main.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y, -Camera.main.transform.position.z));
-            nextAimDirection = worldPosition - transform.position;
+
+            var facingDirection = worldPosition - transform.position;
+            _character.QueueFacing(facingDirection);
+
+            if (AimingArm == CharacterDirection.Left)
+            {
+                nextAimDirection = (Vector2)worldPosition - _gunAttack.GetAttackOrigin(transform.position, facingDirection);
+            }
+            else if (AimingArm == CharacterDirection.Right)
+            {
+                nextAimDirection = (Vector2)worldPosition - _cleanAttack.GetAttackOrigin(transform.position, facingDirection);
+            }
         }
         else
         {
             nextAimDirection = aimVector;
+            _character.QueueFacing(nextAimDirection);
         }
 
         if (nextAimDirection != Vector2.zero)

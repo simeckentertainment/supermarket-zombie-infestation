@@ -7,6 +7,6 @@ public class DirtyAreaOnDeath : OnDeathEffect
 
     protected override void OnDeath()
     {
-        _dirtyAreasAttack.DoAttack(_character.transform.position, _character.AimDirection);
+        _dirtyAreasAttack.DoAttack(_character.transform.position, _character.AimDirection, _character.FacingDirection);
     }
 }

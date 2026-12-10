@@ -361,7 +361,6 @@ MonoBehaviour:
   _speed: 5
   _ammoReserve: 100
   _ammoReserveMax: 100
-  _baseAnimation: {fileID: 6559321804809942187}
 --- !u!114 &1234426602920634431
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -375,9 +374,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   _character: {fileID: 1292779261913936494}
-  _torsoController: {fileID: 568221515581899089}
-  _leftArmController: {fileID: 6496277910581508406}
-  _rightArmController: {fileID: 6074883779812222349}
   _playerInput: {fileID: 1727324071159020740}
   _gunAttack:
     DamageLayers:
@@ -389,6 +385,9 @@ MonoBehaviour:
     Damage: 1
     AmmoPerShot: 3
     Delay: 0
+    OffsetDistance: 0.5
+    OriginOffsetX: 0.175
+    OriginOffsetY: 0.175
     Cooldown: 0.5
     DamageFalloffRanges: []
     Range: 10
@@ -403,12 +402,14 @@ MonoBehaviour:
     Damage: 0.1
     AmmoPerShot: 0.25
     Delay: 0
+    OffsetDistance: 2
+    OriginOffsetX: -0.21
+    OriginOffsetY: 0.175
     Cooldown: 0.1
     DamageFalloffRanges:
     - Range: 2
       DamageMultiplier: 0.5
     Hitbox: {x: 1, y: 3}
-    OffsetDistance: 1.5
     _cleanAreaMaskPrefab: {fileID: 4691963365561415729, guid: df6aa7d4880d63943829035fed910e1b, type: 3}
   _aimWeaponTime: 3
 --- !u!114 &1727324071159020740
