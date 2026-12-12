@@ -5,6 +5,8 @@ public class AnimationController : MonoBehaviour
     [SerializeField]
     protected Animator Animator;
 
+    private float _xScale;
+
     private bool _running;
     public bool Running
     {
@@ -17,6 +19,11 @@ public class AnimationController : MonoBehaviour
             _running = value;
             Animator.SetBool("Running", _running);
         }
+    }
+
+    private void Start()
+    {
+        _xScale = Mathf.Abs(transform.localScale.x);
     }
 
     public CharacterDirection Direction { get; private set; }
@@ -41,11 +48,11 @@ public class AnimationController : MonoBehaviour
 
         if (direction == CharacterDirection.Left)
         {
-            transform.localScale = new Vector3(-1, transform.localScale.y, transform.localScale.z);
+            transform.localScale = new Vector3(-_xScale, transform.localScale.y, transform.localScale.z);
         }
         else if (direction == CharacterDirection.Right)
         {
-            transform.localScale = new Vector3(1, transform.localScale.y, transform.localScale.z);
+            transform.localScale = new Vector3(_xScale, transform.localScale.y, transform.localScale.z);
         }
     }
 
